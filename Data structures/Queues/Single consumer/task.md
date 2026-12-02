@@ -5,5 +5,5 @@ Do not use any locking/synchronization mechanism.
 This method should be asynchronous, i.e. should consume queue in the background.
 
 <div class="hint">
-  Jobs can run concurrently only if more than two threads are processing the same queue.
+  Jobs can run concurrently only if more than one thread is processing the same queue.
 </div>
