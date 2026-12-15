@@ -23,19 +23,85 @@ you want to know exactly what is checked.
 
 ## Course outline
 
-Sections are listed in the order given in `course-info.yaml`:
+Section → lesson → task, in course order. Each name matches a folder
+(`<Section>/<Lesson>/<Task>/`).
 
-| # | Section | Lessons |
-|---|---------|---------|
-| 1 | `Introduction` | Welcome, Computer architecture |
-| 2 | `Threads` | Creating, Managing |
-| 3 | `Thread pools` | Creating, Tuning, Scheduling, Shutdown |
-| 4 | `Cancellation` | Cancellation |
-| 5 | `CompletableFuture` | Creating, Transforming, Combining futures |
-| 6 | `Data structures` | Queues, Maps, Atomic classes |
-| 7 | `Monitoring` | Thread pools |
-| 8 | `Synchronization` | Exclusive locks, CountDownLatch, Semaphore |
-| 9 | `Java Memory Model` | Java Memory Model |
+- **1. Introduction**
+  - 1.1 Welcome
+    - 1.1.1 Hello World
+  - 1.2 Computer architecture
+    - 1.2.1 CPU basics
+    - 1.2.2 Terms and definitions
+- **2. Threads**
+  - 2.1 Creating
+    - 2.1.1 Creating plain threads
+    - 2.1.2 Start plain threads
+    - 2.1.3 Do not extend Thread
+  - 2.2 Managing
+    - 2.2.1 Naming threads
+    - 2.2.2 Waiting for thread to complete
+- **3. Thread pools**
+  - 3.1 Creating
+    - 3.1.1 Single thread pool
+    - 3.1.2 Fixed thread pool
+    - 3.1.3 Single thread exeutor with limited queue
+    - 3.1.4 Fixed thread pool with limited queue
+    - 3.1.5 Fixed thread pool with custom thread naming
+  - 3.2 Tuning
+    - 3.2.1 Handling rejection
+  - 3.3 Scheduling
+    - 3.3.1 Schedule task in the future
+    - 3.3.2 Scheduling with fixed delay
+    - 3.3.3 Scheduling with fixed interval
+  - 3.4 Shutdown *(no tasks yet)*
+- **4. Cancellation**
+  - 4.1 Cancellation
+    - 4.1.1 Handling interruption
+    - 4.1.2 Stopping threads
+    - 4.1.3 Cancelling tasks
+- **5. CompletableFuture**
+  - 5.1 Creating futures
+    - 5.1.1 Creating in default pool
+    - 5.1.2 Create in specified thread pool
+    - 5.1.3 Complete on callback
+  - 5.2 Transforming futures
+    - 5.2.1 Transforming
+    - 5.2.2 Chaining
+    - 5.2.3 Timeouts
+  - 5.3 Combining futures
+    - 5.3.1 Wait for all
+    - 5.3.2 Wait for first
+- **6. Data structures**
+  - 6.1 Queues
+    - 6.1.1 Basic consumer
+    - 6.1.2 Single consumer
+    - 6.1.3 Ordered concurrency
+  - 6.2 Maps
+    - 6.2.1 Concurrent maps overview
+    - 6.2.2 Atomic transformation
+  - 6.3 Atomic classes
+    - 6.3.1 Boolean flag
+    - 6.3.2 Incrementing counter
+    - 6.3.3 Changing the value
+    - 6.3.4 Arbitrary references
+- **7. Monitoring**
+  - 7.1 Thread pools
+    - 7.1.1 Queue size
+    - 7.1.2 Task runtime
+    - 7.1.3 Task waiting time
+    - 7.1.4 Micrometer
+- **8. Synchronization**
+  - 8.1 Exclusive locks
+    - 8.1.1 ReentrantLock
+    - 8.1.2 Synchronized
+  - 8.2 CountDownLatch
+    - 8.2.1 Multiple threads waiting
+    - 8.2.2 Wait for multiple threads to finish
+  - 8.3 Semaphore
+    - 8.3.1 No concurrent jobs
+- **9. Java Memory Model**
+  - 9.1 Java Memory Model
+    - 9.1.1 Guarantees
 
 ## Project layout
 
