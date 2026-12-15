@@ -19,18 +19,22 @@ subprojects {
     apply plugin: 'application'
     apply plugin: 'java'
 
-    sourceCompatibility = 11
+    java {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
 
     repositories {
         mavenCentral()
     }
 
     dependencies {
-        implementation 'org.junit.jupiter:junit-jupiter:5.8.2'
+        implementation 'org.junit.jupiter:junit-jupiter:5.10.3'
+        runtimeOnly 'org.junit.platform:junit-platform-launcher:1.10.3'
         implementation 'org.assertj:assertj-core:3.22.0'
         implementation 'ch.qos.logback:logback-classic:1.2.11'
         implementation 'com.google.guava:guava:31.1-jre'
-        implementation 'org.mockito:mockito-core:4.4.0'
+        implementation 'org.mockito:mockito-core:5.12.0'
         implementation 'org.awaitility:awaitility:4.2.0'
         implementation 'io.micrometer:micrometer-registry-graphite:1.8.4'
 
@@ -38,6 +42,7 @@ subprojects {
 
     test {
         useJUnitPlatform()
+        failOnNoDiscoveredTests = false
         testLogging {
             showStandardStreams = true
         }
@@ -52,7 +57,9 @@ subprojects {
         }
     }
 
-    mainClassName = project.hasProperty("mainClass") ? project.getProperty("mainClass") : ""
+    application {
+        mainClass = project.hasProperty("mainClass") ? project.getProperty("mainClass") : ""
+    }
 
     if (project.hasProperty("educationalRun") && "true".equalsIgnoreCase(project.getProperty("educationalRun"))) {
         def runOutput = new ByteArrayOutputStream()
