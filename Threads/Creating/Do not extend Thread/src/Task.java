@@ -1,9 +1,9 @@
 public abstract class Task {
 
-	Thread createThread() {
-		throw new UnsupportedOperationException("TODO");
-	}
+    Thread createThread() {
+        return new Thread(this::runThis);
+    }
 
-	abstract void runThis();
+    abstract void runThis();
 
 }

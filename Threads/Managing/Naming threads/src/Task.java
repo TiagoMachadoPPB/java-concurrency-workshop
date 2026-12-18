@@ -1,7 +1,9 @@
 public abstract class Task {
 
 	Thread createThread() {
-		throw new UnsupportedOperationException("TODO");
+		Thread thread  = new Thread(this::runThis);
+        thread.setName("Course");
+		return thread;
 	}
 
 	abstract void runThis();

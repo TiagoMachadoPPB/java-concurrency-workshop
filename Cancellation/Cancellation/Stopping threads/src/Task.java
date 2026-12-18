@@ -1,6 +1,11 @@
 public class Task {
 
 	void interrupt(Thread thread) {
-		throw new UnsupportedOperationException("TODO");
-	}
+		thread.interrupt();
+        try {
+            thread.join();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

@@ -10,7 +10,7 @@ When a thread is blocked or waiting for I/O, it releases a CPU.
 # Process
 
 A group of threads that share the same memory.
-For Linux kernal, the distinction between a thread and a process is minimal.
+For Linux kernel, the distinction between a thread and a process is minimal.
 
 # Critical section
 
@@ -22,4 +22,5 @@ A resource/object that can be obtained by a single thread only.
 
 # Lost update
 
-A bad phenomenon where a thread updates a shared state and another thread reads it before the update is complete.
+A bad phenomenon where two threads read the same shared value, both modify it and write it back - so one update silently overwrites the other.
+For example, two threads running `counter++` at the same time may increase `counter` by just 1 (see the *Atomic classes* lesson).
